@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Thesis-Copilot — Experten-Review</title>
+<style>
+  :root {
+    --bg:#eef0f2; --card:#ffffff; --ink:#1e1e1e; --muted:#6b7280; --line:#e4e7eb;
+    --accent:#3b5bdb; --model:#6741d9; --gold:#1971c2;
+    --s0:#2f9e44; --s1:#82c91e; --s2:#f59f00; --s3:#e8590c; --s4:#e03131;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; color:var(--ink);
+         background:var(--bg); font-size:15px; line-height:1.55; }
+  code { background:#f1f3f5; padding:1px 5px; border-radius:4px; font-size:.92em; word-break:break-all; }
+  pre { background:#f6f8fa; border:1px solid var(--line); border-radius:8px; padding:8px 10px;
+        overflow-x:auto; font-size:12.5px; margin:4px 0; white-space:pre-wrap; word-break:break-word; }
+  button { font:inherit; cursor:pointer; border:1px solid var(--line); background:#fff; border-radius:9px; padding:7px 12px; }
+  button:hover { background:#f8f9fa; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600; }
+  button.primary:hover { background:#2f4bc0; }
+
+  header { position:sticky; top:0; z-index:20; background:#fff; border-bottom:1px solid var(--line);
+           padding:8px 16px; display:flex; align-items:center; gap:14px; }
+  header h1 { font-size:15px; margin:0; font-weight:700; }
+  header .spacer { flex:1; }
+
+  .layout { display:grid; grid-template-columns:268px minmax(0,760px) 360px; gap:20px;
+            justify-content:center; align-items:start; padding:20px; }
+  .left, .right { position:sticky; top:60px; display:flex; flex-direction:column; gap:14px; }
+  .center { display:flex; flex-direction:column; gap:16px; }
+
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px;
+           box-shadow:0 1px 2px rgba(0,0,0,.04); }
+  .panel > h2 { margin:0 0 10px; font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-weight:700; }
+  .panel.hero { border-color:#dcd6f5; }
+  .panel.hero > h2 { color:var(--model); }
+  .panel.task { background:#f8f9fb; }
+  .panel.gold { border-color:#cfe3f5; }
+  .panel.gold > h2 { color:var(--gold); }
+
+  .taskid { font-size:30px; font-weight:800; letter-spacing:-.5px; line-height:1.1; }
+  .badges { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .badge { padding:2px 9px; border-radius:6px; font-size:11.5px; font-weight:700; color:#fff; }
+  .badge.area{background:var(--accent);} .badge.mode{background:#495057;}
+  .badge.diff{background:#868e96;} .badge.role{background:#adb5bd;color:#212529;} .badge.cat{background:#dee2e6;color:#343a40;}
+  .prog { margin-top:14px; }
+  .prog .bar { height:8px; border-radius:99px; background:#e4e7eb; overflow:hidden; margin-top:6px; }
+  .prog .bar i { display:block; height:100%; background:var(--s0); width:0; transition:width .2s; }
+  .prog .tally { font-size:11.5px; color:var(--muted); margin-top:6px; }
+  .nav { display:flex; gap:8px; }
+  .nav button { flex:1; }
+  .tasklist { max-height:40vh; overflow:auto; display:flex; flex-direction:column; gap:1px; }
+  .tasklist button { display:flex; align-items:center; gap:8px; border:none; background:none; border-radius:7px;
+                     padding:4px 8px; text-align:left; font-size:13px; }
+  .tasklist button:hover { background:#f1f3f5; }
+  .tasklist button.cur { background:#edf2ff; font-weight:700; }
+  .dot { width:10px; height:10px; border-radius:50%; flex:none; }
+  .dot.done{background:var(--s0);} .dot.rated{background:var(--s2);} .dot.open{background:#ced4da;}
+
+  .msg { font-size:16px; }
+  .ctx { font-size:12px; color:var(--muted); margin-top:8px; }
+  .answer { font-size:15.5px; }
+  details.fold { margin-top:10px; }
+  details.fold > summary { cursor:pointer; color:var(--muted); font-size:13px; font-weight:600; }
+  .steps { margin:6px 0 0; padding-left:18px; } .steps li { margin:2px 0; }
+  .mods { margin-top:10px; }
+  .mod { border:1px solid var(--line); border-radius:9px; padding:8px 11px; margin:7px 0; background:#fff; }
+  .mod .op { font-weight:700; font-size:11px; padding:2px 7px; border-radius:5px; background:#edf2ff; color:var(--accent); }
+  .mod .val { margin-top:5px; }
+  .opt { border-left:3px solid var(--line); padding-left:10px; margin:10px 0; }
+  .opt .ot { font-weight:700; }
+  .empty { color:var(--muted); font-style:italic; }
+
+  .sev { display:flex; flex-direction:column; gap:8px; }
+  .sev button { display:flex; align-items:center; gap:12px; font-size:15px; font-weight:600; padding:12px 14px; text-align:left; }
+  .sev button .n { width:30px; height:30px; line-height:30px; text-align:center; border-radius:8px; color:#fff; font-weight:800; flex:none; }
+  .sev button[data-s="0"] .n{background:var(--s0);} .sev button[data-s="1"] .n{background:var(--s1);}
+  .sev button[data-s="2"] .n{background:var(--s2);} .sev button[data-s="3"] .n{background:var(--s3);}
+  .sev button[data-s="4"] .n{background:var(--s4);}
+  .sev button.sel { border-width:2px; border-color:var(--ink); background:#f8f9fa; }
+  .detail { margin-top:16px; border-top:1px dashed var(--line); padding-top:14px; display:flex; flex-direction:column; gap:14px; }
+  .detail.hidden { display:none; }
+  .sub { font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); font-weight:700; margin-bottom:6px; }
+  .checks label { display:flex; align-items:center; gap:7px; margin:3px 0; font-size:14px; }
+  .toggles { display:flex; gap:18px; }
+  .toggles label { display:inline-flex; align-items:center; gap:6px; font-size:14px; }
+  textarea { width:100%; font:inherit; border:1px solid var(--line); border-radius:9px; padding:9px; min-height:52px; }
+  .complete { display:flex; align-items:center; gap:10px; margin-top:6px; }
+  .complete button { font-size:15px; padding:11px 16px; }
+  .complete .hint { font-size:12px; color:var(--muted); }
+
+  .tips ul { margin:0; padding-left:18px; } .tips li { margin:4px 0; font-size:13.5px; }
+  details.tips-fold > summary { cursor:pointer; font-weight:700; font-size:12px; text-transform:uppercase;
+                                letter-spacing:.05em; color:var(--muted); }
+  .kpref { margin-top:6px; font-size:13px; }
+
+  @media (max-width:1120px){
+    .layout { grid-template-columns:minmax(0,1fr); }
+    .left,.right { position:static; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Experten-Review</h1>
+  <span class="badge" style="background:#495057" id="runChip"></span>
+  <span id="modeChip" style="font-size:12px;color:#6b7280"></span>
+  <span class="spacer"></span>
+  <button id="importBtn">Import</button>
+  <button class="primary" id="exportBtn">Bewertungen speichern</button>
+  <input type="file" id="importFile" accept=".jsonl,.json" style="display:none" />
+</header>
+
+<div class="layout">
+  <aside class="left" id="left"></aside>
+  <main class="center" id="center"></main>
+  <aside class="right" id="right"></aside>
+</div>
+
+<script>
+const PAYLOAD = /*__PAYLOAD__*/ null;
+const RATER = "human-expert";
+const SEV_LABEL = ["Korrekt","Geringfügig","Klein","Schwer","Fatal"];
+const ERROR_TYPES = ["HALLUCINATION","MISSING_KNOWLEDGE","MISUNDERSTOOD_REQUEST","INCORRECT_MODIFICATION","INCOMPLETE","OTHER"];
+const RUN_ID = PAYLOAD.run_id, ENTRIES = PAYLOAD.entries, STORE_KEY = "review:"+RUN_ID;
+// Served via serve_review.py (http) -> the save button writes into the run folder.
+// Opened by double-click (file://) -> the browser forbids disk writes, so it downloads.
+const SERVED = location.protocol !== "file:";
+let ratings = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+let idx = 0;
+
+document.getElementById("runChip").textContent = "Lauf: "+RUN_ID;
+document.getElementById("modeChip").textContent = SERVED
+  ? "● Server-Modus — Speichern schreibt in den Run-Ordner"
+  : "● Datei-Modus — Speichern lädt herunter (für direktes Speichern: serve_review.py)";
+document.getElementById("exportBtn").textContent = SERVED ? "Bewertungen speichern" : "Herunterladen ⤓";
+
+function esc(s){ return String(s==null?"":s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+function fmtValue(v){
+  if(v && typeof v==="object") return "<pre>"+esc(JSON.stringify(v,null,2))+"</pre>";
+  const t=String(v==null?"":v);
+  if(t==="") return "<code>(leer)</code>";
+  if(t.length>90||t.includes("\n")) return "<pre>"+esc(t)+"</pre>";
+  return "<code>"+esc(t)+"</code>";
+}
+function renderMods(mods){
+  if(!mods||!mods.length) return "<div class='empty'>(keine)</div>";
+  return mods.map(m=>`<div class="mod"><span class="op">${esc(m.operation)}</span>
+    <code>${esc(m.path)}</code><div class="val">value: ${fmtValue(m.value)}</div></div>`).join("");
+}
+function renderGold(e){
+  if(e.goldType==="modifications") return renderMods(e.goldModifications);
+  if(e.goldType==="options") return e.goldOptions.map((o,i)=>`<div class="opt"><div class="ot">Option ${i+1}: ${esc(o.title)}</div>
+    <div style="font-size:13px;color:var(--muted)">${esc(o.description)}</div>${renderMods(o.modifications)}</div>`).join("");
+  if(e.goldType==="guardrail") return `<div>${esc(e.expectedBehavior)}</div><div class="empty" style="margin-top:6px">Erwartet: keine modifications/options.</div>`;
+  return "";
+}
+function renderPrediction(p){
+  if(!p||p.error) return `<div style="color:var(--s4)"><b>FEHLER im Lauf:</b> ${esc(p?p.error:"keine Ausgabe")}</div>`;
+  let h=`<div class="answer">${esc(p.answer)}</div>`;
+  if(p.reasoning_steps&&p.reasoning_steps.length)
+    h+=`<details class="fold"><summary>reasoning_steps (${p.reasoning_steps.length})</summary>
+        <ul class="steps">${p.reasoning_steps.map(s=>"<li>"+esc(s)+"</li>").join("")}</ul></details>`;
+  h+=`<div class="mods"><div class="sub">modifications</div>${renderMods(p.modifications)}</div>`;
+  if(p.options&&p.options.length)
+    h+=`<div class="mods"><div class="sub">options</div>${p.options.map((o,i)=>`<div class="opt"><div class="ot">Option ${i+1}: ${esc(o.title)}</div>
+        <div style="font-size:13px;color:var(--muted)">${esc(o.description)}</div>${renderMods(o.modifications)}</div>`).join("")}</div>`;
+  return h;
+}
+function tipBullets(notes){
+  const parts=String(notes||"").split(/(?<=(?:\b(?:0|1|2|3|4|Korrekt|Geringfügig|Klein|Schwer|Fatal|Mittel)\b|\)))\.\s+/);
+  return parts.map(t=>t.trim()).filter(Boolean)
+    .map(t=>"<li>"+esc(t)+(/[.!?)]$/.test(t)?"":".")+"</li>").join("");
+}
+
+function getRating(id){
+  if(!ratings[id]) ratings[id]={severity:null,error_types:[],schema_valid:true,mode_contract_ok:true,kp:null,rationale:"",done:false};
+  return ratings[id];
+}
+function statusOf(id){ const r=ratings[id]; if(r&&r.done) return "done"; if(r&&r.severity!==null) return "rated"; return "open"; }
+function save(){ localStorage.setItem(STORE_KEY,JSON.stringify(ratings)); renderLeft(); }
+
+function renderLeft(){
+  const e=ENTRIES[idx];
+  const diff=e.difficulty||e.requirement||"—";
+  const done=ENTRIES.filter(x=>ratings[x.task_id]&&ratings[x.task_id].done).length;
+  const pct=Math.round(done/ENTRIES.length*100);
+  document.getElementById("left").innerHTML=`
+    <div class="panel">
+      <div class="taskid">${esc(e.task_id)}</div>
+      <div class="badges">
+        <span class="badge area">${esc(e.area)}</span>
+        <span class="badge diff">${esc(diff)}</span>
+        <span class="badge mode">${esc(e.interactionMode)}</span>
+      </div>
+      <div class="badges"><span class="badge role">${esc(e.role)}</span><span class="badge cat">${esc(e.category)}</span></div>
+      <div class="prog">
+        <b>${done}/${ENTRIES.length} abgeschlossen</b>
+        <div class="bar"><i style="width:${pct}%"></i></div>
+        <div class="tally">Aufgabe ${idx+1} von ${ENTRIES.length}</div>
+      </div>
+      <div class="nav" style="margin-top:14px">
+        <button id="prevBtn">◂ Zurück</button><button id="nextBtn">Weiter ▸</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Aufgaben</h2>
+      <div class="tasklist">${ENTRIES.map((x,i)=>`<button data-i="${i}" class="${i===idx?'cur':''}">
+        <span class="dot ${statusOf(x.task_id)}"></span>${esc(x.task_id)}</button>`).join("")}</div>
+    </div>`;
+  document.getElementById("prevBtn").onclick=()=>go(-1);
+  document.getElementById("nextBtn").onclick=()=>go(1);
+  document.querySelectorAll(".tasklist button").forEach(b=>b.onclick=()=>{idx=parseInt(b.dataset.i);render();});
+}
+
+function renderRight(){
+  const e=ENTRIES[idx];
+  let kp="";
+  if(e.keyPoints&&e.keyPoints.length)
+    kp=`<details class="tips-fold kpref"><summary>Key Points (${e.keyPoints.length})</summary>
+        <ul class="tips">${e.keyPoints.map(k=>"<li>"+esc(k)+"</li>").join("")}</ul></details>`;
+  document.getElementById("right").innerHTML=`
+    <div class="panel gold">
+      <h2>Musterlösung (Referenz)</h2>
+      ${renderGold(e)}
+      ${kp}
+    </div>
+    <div class="panel">
+      <details class="tips-fold" open><summary>Bewertungshinweise / Tipps</summary>
+        <ul class="tips" style="margin-top:8px">${tipBullets(e.gradingNotes)}</ul></details>
+    </div>`;
+}
+
+function renderCenter(){
+  const e=ENTRIES[idx], r=getRating(e.task_id);
+  const kp=e.keyPoints||[];
+  const hasSev=r.severity!==null;
+  // Key points are stored as a boolean array (one flag per point). Initialize /
+  // migrate from an older count-based rating so each box toggles independently.
+  if(hasSev && !r.kp) r.kp = kp.map((_,i)=> (r.key_points_hit==null?true:i<r.key_points_hit));
+  const kpHit=r.kp?r.kp.filter(Boolean).length:kp.length;
+  document.getElementById("center").innerHTML=`
+    <div class="panel task">
+      <h2>Aufgabe</h2>
+      <div class="msg">${esc(e.message)}</div>
+      <div class="ctx">Kontext: ${e.selectedSectionPaths.map(p=>"<code>"+esc(p)+"</code>").join(" ")}</div>
+    </div>
+    <div class="panel hero">
+      <h2>Modell-Ausgabe</h2>
+      ${renderPrediction(e.prediction)}
+    </div>
+    <div class="panel">
+      <h2>Bewertung</h2>
+      <div class="sev" id="sev">
+        ${[0,1,2,3,4].map(s=>`<button data-s="${s}" class="${r.severity===s?'sel':''}"><span class="n">${s}</span>${SEV_LABEL[s]}</button>`).join("")}
+      </div>
+      <div class="detail ${hasSev?'':'hidden'}" id="detail">
+        <div>
+          <div class="sub">Fehlertyp${r.severity===0?' (bei Korrekt nicht nötig)':''}</div>
+          <div class="checks" id="err" ${r.severity===0?'style="opacity:.4;pointer-events:none"':''}>
+            ${ERROR_TYPES.map(t=>`<label><input type="checkbox" value="${t}" ${r.error_types.includes(t)?'checked':''}/>${t}</label>`).join("")}
+          </div>
+        </div>
+        <div class="toggles">
+          <label><input type="checkbox" id="schemaValid" ${r.schema_valid?'checked':''}/> schema_valid</label>
+          <label><input type="checkbox" id="modeOk" ${r.mode_contract_ok?'checked':''}/> mode_contract_ok</label>
+        </div>
+        ${kp.length?`<div><div class="sub">Key Points getroffen (<span id="kpcount">${kpHit}</span>/${kp.length})</div>
+          <div class="checks" id="kp">${kp.map((k,i)=>`<label><input type="checkbox" data-kp="${i}" ${(r.kp?r.kp[i]:true)?'checked':''}/>${esc(k)}</label>`).join("")}</div></div>`:""}
+      </div>
+      <div style="margin-top:14px"><div class="sub">Begründung / Notiz</div>
+        <textarea id="rationale" placeholder="optional">${esc(r.rationale)}</textarea></div>
+      <div class="complete">
+        <button class="primary" id="completeBtn" ${hasSev?'':'disabled'}>${r.done?'✓ Abgeschlossen — speichern':'✓ Aufgabe abschließen'}</button>
+        <span class="hint">${hasSev?'markiert die Aufgabe als fertig und springt weiter':'erst einen Schweregrad wählen'}</span>
+      </div>
+    </div>`;
+
+  document.querySelectorAll('#sev button').forEach(b=>b.onclick=()=>setSeverity(parseInt(b.dataset.s)));
+  const err=document.getElementById('err');
+  if(err) err.querySelectorAll('input').forEach(cb=>cb.onchange=()=>{ r.error_types=[...err.querySelectorAll('input:checked')].map(x=>x.value); save(); });
+  document.getElementById('schemaValid').onchange=ev=>{r.schema_valid=ev.target.checked;save();};
+  document.getElementById('modeOk').onchange=ev=>{r.mode_contract_ok=ev.target.checked;save();};
+  const kpEl=document.getElementById('kp');
+  if(kpEl) kpEl.querySelectorAll('input').forEach(cb=>cb.onchange=()=>{
+    if(!r.kp) r.kp=kp.map(()=>true);
+    r.kp[parseInt(cb.dataset.kp)]=cb.checked;
+    const c=document.getElementById('kpcount'); if(c) c.textContent=r.kp.filter(Boolean).length;
+    save();   // persist + update status dots; no full re-render so the click sticks
+  });
+  document.getElementById('rationale').oninput=ev=>{r.rationale=ev.target.value;ratings[e.task_id]=r;localStorage.setItem(STORE_KEY,JSON.stringify(ratings));};
+  document.getElementById('completeBtn').onclick=completeTask;
+}
+
+function setSeverity(s){
+  const e=ENTRIES[idx], r=getRating(e.task_id);
+  r.severity=s;
+  if(s===0) r.error_types=[];
+  if(!r.kp && e.keyPoints) r.kp=e.keyPoints.map(()=>true);
+  save(); renderCenter();
+}
+function completeTask(){
+  const e=ENTRIES[idx], r=getRating(e.task_id);
+  if(r.severity===null) return;
+  r.done=true; save();
+  if(idx<ENTRIES.length-1) go(1); else renderCenter();
+}
+function go(d){ idx=Math.max(0,Math.min(ENTRIES.length-1,idx+d)); render(); window.scrollTo(0,0); }
+function render(){ renderLeft(); renderCenter(); renderRight(); }
+
+document.addEventListener("keydown",ev=>{
+  if(ev.target.tagName==="TEXTAREA"||ev.target.tagName==="INPUT") return;
+  if(ev.key>="0"&&ev.key<="4") setSeverity(parseInt(ev.key));
+  else if(ev.key==="j"||ev.key==="ArrowRight") go(1);
+  else if(ev.key==="k"||ev.key==="ArrowLeft") go(-1);
+  else if(ev.key==="Enter") completeTask();
+});
+
+function buildScoreLines(){
+  const lines=[];
+  for(const e of ENTRIES){
+    const r=ratings[e.task_id];
+    if(!r||!r.done) continue;
+    lines.push(JSON.stringify({
+      task_id:e.task_id, run_id:RUN_ID, judge_model:RATER, area:e.area,
+      schema_valid:!!r.schema_valid, mode_contract_ok:!!r.mode_contract_ok,
+      severity:r.severity, error_types:r.error_types||[],
+      key_points_total:(e.keyPoints||[]).length,
+      key_points_hit:(r.kp?r.kp.filter(Boolean).length:(e.keyPoints||[]).length),
+      rationale:r.rationale||"", evidence:""
+    }));
+  }
+  return lines;
+}
+function downloadScores(body){
+  const blob=new Blob([body],{type:"application/x-ndjson"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download=RUN_ID+"-"+RATER+".jsonl"; a.click();
+}
+document.getElementById("exportBtn").onclick=async ()=>{
+  const lines=buildScoreLines();
+  if(!lines.length){ alert("Noch keine Aufgabe abgeschlossen."); return; }
+  const body=lines.join("\n")+"\n";
+  if(!SERVED){
+    // Double-click / file:// — the browser cannot write to disk. Download instead.
+    downloadScores(body);
+    return;
+  }
+  try{
+    // Served by serve_review.py -> POST writes (overwrites) the run folder's expert file.
+    const resp=await fetch("save",{method:"POST",headers:{"Content-Type":"application/x-ndjson"},body});
+    if(!resp.ok) throw new Error("HTTP "+resp.status);
+    alert("Gespeichert ("+lines.length+" Aufgaben):\n"+(await resp.text()));
+  }catch(err){
+    alert("Speichern über den Server fehlgeschlagen ("+err+").\nFalle auf Download zurück.");
+    downloadScores(body);
+  }
+};
+document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
+document.getElementById("importFile").onchange=ev=>{
+  const f=ev.target.files[0]; if(!f) return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    let n=0;
+    reader.result.split(/\r?\n/).forEach(line=>{
+      line=line.trim(); if(!line) return;
+      try{ const s=JSON.parse(line); if(!s.task_id) return;
+        const ent=ENTRIES.find(x=>x.task_id===s.task_id); const tot=ent?ent.keyPoints.length:0;
+        ratings[s.task_id]={severity:s.severity,error_types:s.error_types||[],
+          schema_valid:s.schema_valid!==false,mode_contract_ok:s.mode_contract_ok!==false,
+          kp:(s.key_points_hit==null?null:Array.from({length:tot},(_,i)=>i<s.key_points_hit)),
+          rationale:s.rationale||"",done:true}; n++;
+      }catch(_){}
+    });
+    save(); render(); alert("Importiert: "+n+" Bewertungen.");
+  };
+  reader.readAsText(f);
+};
+
+render();
+</script>
+</body>
+</html>

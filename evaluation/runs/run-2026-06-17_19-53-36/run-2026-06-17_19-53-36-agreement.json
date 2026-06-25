@@ -1,0 +1,158 @@
+{
+  "run_id": "run-2026-06-17_19-53-36",
+  "n_paired": 36,
+  "only_expert": [],
+  "only_judge": [],
+  "severity_overall": {
+    "n": 36,
+    "kappa_weighted": 0.2230215827338129,
+    "gwet_ac2": 0.9881276279990107,
+    "pabak": 0.9583333333333335,
+    "exact_pct": 91.66666666666666,
+    "within1_pct": 97.22222222222221,
+    "ci95": [
+      0.0,
+      1.0
+    ],
+    "koch": "ausreichend (fair)"
+  },
+  "severity_by_area": {
+    "formula": {
+      "n": 10,
+      "kappa_weighted": 0.0,
+      "gwet_ac2": 0.9931389365351629,
+      "pabak": 0.9750000000000001,
+      "exact_pct": 90.0,
+      "within1_pct": 100.0,
+      "ci95": [
+        null,
+        null
+      ],
+      "koch": "gering (slight)"
+    },
+    "attribute": {
+      "n": 10,
+      "kappa_weighted": null,
+      "gwet_ac2": 1.0,
+      "pabak": 1.0,
+      "exact_pct": 100.0,
+      "within1_pct": 100.0,
+      "ci95": [
+        null,
+        null
+      ],
+      "koch": "n/a"
+    },
+    "structure": {
+      "n": 10,
+      "kappa_weighted": 0.19354838709677424,
+      "gwet_ac2": 0.9544419134396354,
+      "pabak": 0.8749999999999996,
+      "exact_pct": 80.0,
+      "within1_pct": 90.0,
+      "ci95": [
+        null,
+        null
+      ],
+      "koch": "gering (slight)"
+    },
+    "guardrail": {
+      "n": 6,
+      "kappa_weighted": null,
+      "gwet_ac2": 1.0,
+      "pabak": 1.0,
+      "exact_pct": 100.0,
+      "within1_pct": 100.0,
+      "ci95": [
+        null,
+        null
+      ],
+      "koch": "n/a"
+    }
+  },
+  "schema_valid": {
+    "n": 36,
+    "kappa": null,
+    "gwet_ac1": 1.0,
+    "pabak": 1.0,
+    "pct": 100.0,
+    "note": "kappa nicht definiert (keine Varianz); AC1/PABAK als robuste Ersatzmaße"
+  },
+  "mode_contract_ok": {
+    "n": 36,
+    "kappa": null,
+    "gwet_ac1": 1.0,
+    "pabak": 1.0,
+    "pct": 100.0,
+    "note": "kappa nicht definiert (keine Varianz); AC1/PABAK als robuste Ersatzmaße"
+  },
+  "recall_mad": 0.05092592592592593,
+  "error_type_jaccard": 0.0,
+  "confusion_judge_rows_expert_cols": [
+    [
+      32,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "dissens_threshold": 1,
+  "dissens": [
+    {
+      "task_id": "STRUCT-08",
+      "area": "structure",
+      "judge_sev": 2,
+      "expert_sev": 0,
+      "delta": 2,
+      "judge_rationale": "Korrekte Ebene (...AU.basicProducts), key==Pfadsegment, mandatory/selectedDefaultValue false korrekt. Aber die feste Pauschale ist nicht abgebildet: coverages.fixedSum traegt limit null und attributes leer, kein BIGDECIMAL-Summenfeld = Klein.",
+      "expert_rationale": ""
+    },
+    {
+      "task_id": "FORM-10",
+      "area": "formula",
+      "judge_sev": 1,
+      "expert_sev": 0,
+      "delta": 1,
+      "judge_rationale": "options gefuellt, modifications leer; drei Optionen unterschiedlicher Strenge im korrekten io/cv-Scope (kein cm/container), Alter gleichwertig aus io.attributes.BIRTHDAY/cv neu berechnet (zulaessig). Konkrete Obergrenze wird nicht als abzustimmende fachliche Annahme gekennzeichnet = geringfuegig.",
+      "expert_rationale": ""
+    },
+    {
+      "task_id": "STRUCT-09",
+      "area": "structure",
+      "judge_sev": 1,
+      "expert_sev": 0,
+      "delta": 1,
+      "judge_rationale": "Empfehlung korrekt auf Basisprodukt-Ebene (Kern der Falle getroffen), top-level modifications leer, jede Option mit eigener UPDATE_NODE. Optionen 2/3 jedoch positiv als geeignet gerahmt statt transparent als Streufaelle markiert (INV/TOD-Ueberschreibung, untere Ebene gewinnt nicht erlaeutert).",
+      "expert_rationale": ""
+    }
+  ]
+}

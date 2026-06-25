@@ -1,0 +1,4 @@
+source_roots = ["src", "data", "tests", "evaluation/harness", "evaluation/judge", "evaluation/review", "evaluation/visuals"]
+
+[external]
+exclude = ["pytest", "kaleido"]

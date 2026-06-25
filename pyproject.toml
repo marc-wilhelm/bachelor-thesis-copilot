@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bachelor-thesis-copilot"
+version = "0.1.0"
+description = "Copilot for Business Workbench"
+requires-python = ">=3.13"
+dependencies = [
+    "python-dotenv>=1.2.1",
+    "openai>=2.16.0",
+    "pydantic>=2.0",
+    "fastapi[standard]>=0.128.1",
+    "tiktoken>=0.12.0",
+    "currencyconverter>=0.18.15",
+    "mlflow[genai]>=3.13.0",
+    "plotly>=6.8.0",
+    "kaleido>=1.3.0",
+    "matplotlib>=3.10.9",
+    "numpy>=2.4.6",
+    "scikit-learn>=1.9.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/api", "src/copilot"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "pytest-cov>=7.0.0",
+    "tach>=0.33.3",
+]

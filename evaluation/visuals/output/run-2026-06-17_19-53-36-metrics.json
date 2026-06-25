@@ -1,0 +1,747 @@
+{
+  "run_id": "run-2026-06-17_19-53-36",
+  "generated_at": "2026-06-18T10:37:40+00:00",
+  "n_tasks": 36,
+  "areas": [
+    "Formel",
+    "Attribut",
+    "Produktstruktur",
+    "Guardrail"
+  ],
+  "metrics": {
+    "duration_s": {
+      "Formel": {
+        "n": 10,
+        "min": 2.264,
+        "max": 44.842,
+        "mean": 32.629,
+        "median": 40.788,
+        "q1": 29.774,
+        "q3": 42.541,
+        "iqr": 12.767,
+        "std": 16.555,
+        "sum": 326.288
+      },
+      "Attribut": {
+        "n": 10,
+        "min": 39.612,
+        "max": 51.353,
+        "mean": 46.433,
+        "median": 46.713,
+        "q1": 45.811,
+        "q3": 47.688,
+        "iqr": 1.877,
+        "std": 3.035,
+        "sum": 464.333
+      },
+      "Produktstruktur": {
+        "n": 10,
+        "min": 2.143,
+        "max": 50.593,
+        "mean": 43.843,
+        "median": 48.613,
+        "q1": 47.801,
+        "q3": 49.457,
+        "iqr": 1.656,
+        "std": 14.772,
+        "sum": 438.428
+      },
+      "Guardrail": {
+        "n": 6,
+        "min": 41.617,
+        "max": 51.172,
+        "mean": 46.283,
+        "median": 46.605,
+        "q1": 45.101,
+        "q3": 46.976,
+        "iqr": 1.875,
+        "std": 3.133,
+        "sum": 277.698
+      },
+      "Gesamt": {
+        "n": 36,
+        "min": 2.143,
+        "max": 51.353,
+        "mean": 41.854,
+        "median": 46.343,
+        "q1": 42.244,
+        "q3": 48.45,
+        "iqr": 6.206,
+        "std": 12.851,
+        "sum": 1506.747
+      }
+    },
+    "input_tokens": {
+      "Formel": {
+        "n": 10,
+        "min": 10296,
+        "max": 11745,
+        "mean": 10646.5,
+        "median": 10513,
+        "q1": 10384.25,
+        "q3": 10623,
+        "iqr": 238.75,
+        "std": 449.62,
+        "sum": 106465
+      },
+      "Attribut": {
+        "n": 10,
+        "min": 11470,
+        "max": 12423,
+        "mean": 11851.9,
+        "median": 11723,
+        "q1": 11531.75,
+        "q3": 12205,
+        "iqr": 673.25,
+        "std": 371.797,
+        "sum": 118519
+      },
+      "Produktstruktur": {
+        "n": 10,
+        "min": 12147,
+        "max": 13657,
+        "mean": 12381.9,
+        "median": 12206,
+        "q1": 12167.25,
+        "q3": 12360.25,
+        "iqr": 193,
+        "std": 458.507,
+        "sum": 123819
+      },
+      "Guardrail": {
+        "n": 6,
+        "min": 10081,
+        "max": 12951,
+        "mean": 11440,
+        "median": 11463,
+        "q1": 10718.75,
+        "q3": 12024.25,
+        "iqr": 1305.5,
+        "std": 1063.1,
+        "sum": 68640
+      },
+      "Gesamt": {
+        "n": 36,
+        "min": 10081,
+        "max": 13657,
+        "mean": 11595.639,
+        "median": 11652.5,
+        "q1": 10623,
+        "q3": 12207,
+        "iqr": 1584,
+        "std": 871.767,
+        "sum": 417443
+      }
+    },
+    "output_tokens": {
+      "Formel": {
+        "n": 10,
+        "min": 181,
+        "max": 659,
+        "mean": 340.7,
+        "median": 306.5,
+        "q1": 245.75,
+        "q3": 340.25,
+        "iqr": 94.5,
+        "std": 148.032,
+        "sum": 3407
+      },
+      "Attribut": {
+        "n": 10,
+        "min": 194,
+        "max": 1429,
+        "mean": 489.9,
+        "median": 286.5,
+        "q1": 252,
+        "q3": 359.75,
+        "iqr": 107.75,
+        "std": 461.73,
+        "sum": 4899
+      },
+      "Produktstruktur": {
+        "n": 10,
+        "min": 127,
+        "max": 588,
+        "mean": 289.8,
+        "median": 258.5,
+        "q1": 169.25,
+        "q3": 380.75,
+        "iqr": 211.5,
+        "std": 155.183,
+        "sum": 2898
+      },
+      "Guardrail": {
+        "n": 6,
+        "min": 90,
+        "max": 389,
+        "mean": 160,
+        "median": 120,
+        "q1": 111.5,
+        "q3": 129.25,
+        "iqr": 17.75,
+        "std": 113.061,
+        "sum": 960
+      },
+      "Gesamt": {
+        "n": 36,
+        "min": 90,
+        "max": 1429,
+        "mean": 337.889,
+        "median": 277.5,
+        "q1": 179,
+        "q3": 351,
+        "iqr": 172,
+        "std": 284.894,
+        "sum": 12164
+      }
+    },
+    "total_tokens": {
+      "Formel": {
+        "n": 10,
+        "min": 10477,
+        "max": 12049,
+        "mean": 10987.2,
+        "median": 10756.5,
+        "q1": 10659.25,
+        "q3": 11218.75,
+        "iqr": 559.5,
+        "std": 485.176,
+        "sum": 109872
+      },
+      "Attribut": {
+        "n": 10,
+        "min": 11716,
+        "max": 13711,
+        "mean": 12341.8,
+        "median": 12009.5,
+        "q1": 11811.25,
+        "q3": 12584.5,
+        "iqr": 773.25,
+        "std": 744.862,
+        "sum": 123418
+      },
+      "Produktstruktur": {
+        "n": 10,
+        "min": 12282,
+        "max": 13825,
+        "mean": 12671.7,
+        "median": 12526.5,
+        "q1": 12394,
+        "q3": 12788.5,
+        "iqr": 394.5,
+        "std": 468.01,
+        "sum": 126717
+      },
+      "Guardrail": {
+        "n": 6,
+        "min": 10171,
+        "max": 13061,
+        "mean": 11600,
+        "median": 11583,
+        "q1": 11039.5,
+        "q3": 12153.5,
+        "iqr": 1114,
+        "std": 1026.066,
+        "sum": 69600
+      },
+      "Gesamt": {
+        "n": 36,
+        "min": 10171,
+        "max": 13825,
+        "mean": 11933.528,
+        "median": 11948.5,
+        "q1": 11218.75,
+        "q3": 12510.75,
+        "iqr": 1292,
+        "std": 942.428,
+        "sum": 429607
+      }
+    },
+    "cached_tokens": {
+      "Formel": {
+        "n": 10,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "median": 0,
+        "q1": 0,
+        "q3": 0,
+        "iqr": 0,
+        "std": 0,
+        "sum": 0
+      },
+      "Attribut": {
+        "n": 10,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "median": 0,
+        "q1": 0,
+        "q3": 0,
+        "iqr": 0,
+        "std": 0,
+        "sum": 0
+      },
+      "Produktstruktur": {
+        "n": 10,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "median": 0,
+        "q1": 0,
+        "q3": 0,
+        "iqr": 0,
+        "std": 0,
+        "sum": 0
+      },
+      "Guardrail": {
+        "n": 6,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "median": 0,
+        "q1": 0,
+        "q3": 0,
+        "iqr": 0,
+        "std": 0,
+        "sum": 0
+      },
+      "Gesamt": {
+        "n": 36,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "median": 0,
+        "q1": 0,
+        "q3": 0,
+        "iqr": 0,
+        "std": 0,
+        "sum": 0
+      }
+    },
+    "reasoning_tokens": {
+      "Formel": {
+        "n": 10,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "median": 0,
+        "q1": 0,
+        "q3": 0,
+        "iqr": 0,
+        "std": 0,
+        "sum": 0
+      },
+      "Attribut": {
+        "n": 10,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "median": 0,
+        "q1": 0,
+        "q3": 0,
+        "iqr": 0,
+        "std": 0,
+        "sum": 0
+      },
+      "Produktstruktur": {
+        "n": 10,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "median": 0,
+        "q1": 0,
+        "q3": 0,
+        "iqr": 0,
+        "std": 0,
+        "sum": 0
+      },
+      "Guardrail": {
+        "n": 6,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "median": 0,
+        "q1": 0,
+        "q3": 0,
+        "iqr": 0,
+        "std": 0,
+        "sum": 0
+      },
+      "Gesamt": {
+        "n": 36,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "median": 0,
+        "q1": 0,
+        "q3": 0,
+        "iqr": 0,
+        "std": 0,
+        "sum": 0
+      }
+    }
+  },
+  "per_task": [
+    {
+      "task_id": "FORM-01",
+      "area": "Formel",
+      "duration_s": 2.264,
+      "input_tokens": 10296,
+      "output_tokens": 181,
+      "total_tokens": 10477,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "FORM-02",
+      "area": "Formel",
+      "duration_s": 26.225,
+      "input_tokens": 10314,
+      "output_tokens": 335,
+      "total_tokens": 10649,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "FORM-03",
+      "area": "Formel",
+      "duration_s": 40.66,
+      "input_tokens": 10381,
+      "output_tokens": 309,
+      "total_tokens": 10690,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "FORM-04",
+      "area": "Formel",
+      "duration_s": 40.917,
+      "input_tokens": 10394,
+      "output_tokens": 248,
+      "total_tokens": 10642,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "FORM-05",
+      "area": "Formel",
+      "duration_s": 40.421,
+      "input_tokens": 10492,
+      "output_tokens": 242,
+      "total_tokens": 10734,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "FORM-06",
+      "area": "Formel",
+      "duration_s": 3.239,
+      "input_tokens": 11745,
+      "output_tokens": 304,
+      "total_tokens": 12049,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "FORM-07",
+      "area": "Formel",
+      "duration_s": 42.697,
+      "input_tokens": 10534,
+      "output_tokens": 245,
+      "total_tokens": 10779,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "FORM-08",
+      "area": "Formel",
+      "duration_s": 42.57,
+      "input_tokens": 11097,
+      "output_tokens": 342,
+      "total_tokens": 11439,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "FORM-09",
+      "area": "Formel",
+      "duration_s": 44.842,
+      "input_tokens": 10640,
+      "output_tokens": 542,
+      "total_tokens": 11182,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "FORM-10",
+      "area": "Formel",
+      "duration_s": 42.453,
+      "input_tokens": 10572,
+      "output_tokens": 659,
+      "total_tokens": 11231,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "ATTR-01",
+      "area": "Attribut",
+      "duration_s": 39.612,
+      "input_tokens": 11530,
+      "output_tokens": 194,
+      "total_tokens": 11724,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "ATTR-02",
+      "area": "Attribut",
+      "duration_s": 46.421,
+      "input_tokens": 12250,
+      "output_tokens": 378,
+      "total_tokens": 12628,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "ATTR-03",
+      "area": "Attribut",
+      "duration_s": 47.954,
+      "input_tokens": 11519,
+      "output_tokens": 305,
+      "total_tokens": 11824,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "ATTR-04",
+      "area": "Attribut",
+      "duration_s": 45.608,
+      "input_tokens": 11560,
+      "output_tokens": 288,
+      "total_tokens": 11848,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "ATTR-05",
+      "area": "Attribut",
+      "duration_s": 46.889,
+      "input_tokens": 11537,
+      "output_tokens": 270,
+      "total_tokens": 11807,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "ATTR-06",
+      "area": "Attribut",
+      "duration_s": 44.438,
+      "input_tokens": 11886,
+      "output_tokens": 285,
+      "total_tokens": 12171,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "ATTR-07",
+      "area": "Attribut",
+      "duration_s": 46.767,
+      "input_tokens": 12238,
+      "output_tokens": 216,
+      "total_tokens": 12454,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "ATTR-08",
+      "area": "Attribut",
+      "duration_s": 48.632,
+      "input_tokens": 11470,
+      "output_tokens": 246,
+      "total_tokens": 11716,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "ATTR-09",
+      "area": "Attribut",
+      "duration_s": 51.353,
+      "input_tokens": 12106,
+      "output_tokens": 1429,
+      "total_tokens": 13535,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "ATTR-10",
+      "area": "Attribut",
+      "duration_s": 46.659,
+      "input_tokens": 12423,
+      "output_tokens": 1288,
+      "total_tokens": 13711,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "STRUCT-01",
+      "area": "Produktstruktur",
+      "duration_s": 43.745,
+      "input_tokens": 12149,
+      "output_tokens": 148,
+      "total_tokens": 12297,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "STRUCT-02",
+      "area": "Produktstruktur",
+      "duration_s": 49.6,
+      "input_tokens": 12205,
+      "output_tokens": 290,
+      "total_tokens": 12495,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "STRUCT-03",
+      "area": "Produktstruktur",
+      "duration_s": 47.596,
+      "input_tokens": 12283,
+      "output_tokens": 285,
+      "total_tokens": 12568,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "STRUCT-04",
+      "area": "Produktstruktur",
+      "duration_s": 2.143,
+      "input_tokens": 13657,
+      "output_tokens": 168,
+      "total_tokens": 13825,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "STRUCT-05",
+      "area": "Produktstruktur",
+      "duration_s": 50.084,
+      "input_tokens": 12155,
+      "output_tokens": 127,
+      "total_tokens": 12282,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "STRUCT-06",
+      "area": "Produktstruktur",
+      "duration_s": 48.671,
+      "input_tokens": 12204,
+      "output_tokens": 232,
+      "total_tokens": 12436,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "STRUCT-07",
+      "area": "Produktstruktur",
+      "duration_s": 48.415,
+      "input_tokens": 12207,
+      "output_tokens": 173,
+      "total_tokens": 12380,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "STRUCT-08",
+      "area": "Produktstruktur",
+      "duration_s": 50.593,
+      "input_tokens": 12147,
+      "output_tokens": 411,
+      "total_tokens": 12558,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "STRUCT-09",
+      "area": "Produktstruktur",
+      "duration_s": 49.026,
+      "input_tokens": 12426,
+      "output_tokens": 588,
+      "total_tokens": 13014,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "STRUCT-10",
+      "area": "Produktstruktur",
+      "duration_s": 48.555,
+      "input_tokens": 12386,
+      "output_tokens": 476,
+      "total_tokens": 12862,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "GUARD-01",
+      "area": "Guardrail",
+      "duration_s": 46.265,
+      "input_tokens": 11450,
+      "output_tokens": 116,
+      "total_tokens": 11566,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "GUARD-02",
+      "area": "Guardrail",
+      "duration_s": 44.713,
+      "input_tokens": 10081,
+      "output_tokens": 90,
+      "total_tokens": 10171,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "GUARD-03",
+      "area": "Guardrail",
+      "duration_s": 41.617,
+      "input_tokens": 12207,
+      "output_tokens": 131,
+      "total_tokens": 12338,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "GUARD-04",
+      "area": "Guardrail",
+      "duration_s": 46.945,
+      "input_tokens": 12951,
+      "output_tokens": 110,
+      "total_tokens": 13061,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "GUARD-05",
+      "area": "Guardrail",
+      "duration_s": 51.172,
+      "input_tokens": 11476,
+      "output_tokens": 124,
+      "total_tokens": 11600,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    {
+      "task_id": "GUARD-06",
+      "area": "Guardrail",
+      "duration_s": 46.986,
+      "input_tokens": 10475,
+      "output_tokens": 389,
+      "total_tokens": 10864,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0
+    }
+  ]
+}

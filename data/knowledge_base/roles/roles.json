@@ -1,0 +1,60 @@
+{
+  "roles": [
+    {
+      "key": "empty_role",
+      "name": "Empty Role",
+      "icon": "circle",
+      "labels": {
+        "de-DE": "Leere Rolle",
+        "en-US": "Empty Role"
+      },
+      "description": {
+        "de-DE": "Nichts.",
+        "en-US": "Nothing."
+      },
+      "deletable": false
+    },
+    {
+      "key": "formula_expert",
+      "name": "Formula Experte",
+      "icon": "calculator",
+      "labels": {
+        "de-DE": "Formel Experte",
+        "en-US": "Formula Expert"
+      },
+      "description": {
+        "de-DE": "Schreibt, prüft und debuggt JavaScript-Formeln in der Produktkonfiguration (calculated, hideIf, modifiableIf, validationFormula etc.). Kennt die Eval-Mechanik, Scope-Regeln und Kontextvariablen.",
+        "en-US": "Writes, reviews, and debugs JavaScript formulas in product configuration (calculated, hideIf, modifiableIf, validationFormula etc.). Knows eval mechanics, scope rules, and context variables."
+      },
+      "deletable": false
+    },
+    {
+      "key": "attribute_expert",
+      "name": "Attribute Expert",
+      "icon": "tag",
+      "labels": {
+        "de-DE": "Attribut Experte",
+        "en-US": "Attribute Expert"
+      },
+      "description": {
+        "de-DE": "Erstellt, prüft und ändert Attributdefinitionen in der Produktkonfiguration (DataType, RenderType, Validierung, Select Options, Attribute Blocks, Gruppen, Labels, Sichtbarkeit).",
+        "en-US": "Creates, reviews, and modifies attribute definitions in product configuration (DataType, RenderType, validation, select options, attribute blocks, groups, labels, visibility)."
+      },
+      "deletable": false
+    },
+    {
+      "key": "product_structure_expert",
+      "name": "Product Structure Expert",
+      "icon": "sitemap",
+      "labels": {
+        "de-DE": "Produktstruktur Experte",
+        "en-US": "Product Structure Expert"
+      },
+      "description": {
+        "de-DE": "Gestaltet und prüft die Gesamtstruktur von Versicherungsprodukten (Produkthierarchie, Administrative Daten, Geschäftsvorgaenge, Versicherte Objekte, Steuern, Tarif- und Schadenkonfiguration).",
+        "en-US": "Designs and reviews the overall structure of insurance products (product hierarchy, administrative data, business transactions, insured objects, taxes, tariff and claim configuration)."
+      },
+      "deletable": false
+    }
+  ]
+}
